@@ -1,0 +1,17 @@
+name: KVStore CI
+on:
+  push:
+  pull_request:
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y g++ make python3
+      - name: Build C++ binaries
+        run: make
+      - name: Run original KVStore validation suite
+        run: make test
+      - name: Run distributed gateway unit tests
+        run: python3 -m unittest discover -s tests_distributed -v

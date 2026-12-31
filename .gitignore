@@ -1,0 +1,10 @@
+build/
+data/
+dashboard/frontend/node_modules/
+dashboard/frontend/dist/
+__pycache__/
+logs/
+*.db
+*.log
+.env
+.venv/
